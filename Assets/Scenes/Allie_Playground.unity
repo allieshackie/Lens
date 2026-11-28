@@ -596,6 +596,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Angler
       objectReference: {fileID: 0}
+    - target: {fileID: 6676731094513924606, guid: 6de16f7b393fa704082f0c9a1585ff82, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1937,6 +1941,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2862305910214920689, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _aimRig
+      value: 
+      objectReference: {fileID: 1391779471}
     - target: {fileID: 2862305910214920689, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
       propertyPath: _adsCamera
       value: 
