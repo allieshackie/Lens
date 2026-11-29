@@ -528,6 +528,11 @@ MonoBehaviour:
       x: 1
       y: 1
       z: 1
+--- !u!4 &734082714 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2431818542559627867, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+  m_PrefabInstance: {fileID: 3210756696016196748}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &853292494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -598,7 +603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6676731094513924606, guid: 6de16f7b393fa704082f0c9a1585ff82, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -739,8 +744,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 865421696}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.7065997, y: 3.44, z: -7.4763002}
+  m_LocalRotation: {x: 0.009086273, y: 0.6742608, z: -0.00829712, w: 0.7383908}
+  m_LocalPosition: {x: -6.230358, y: 3.61, z: -5.7867293}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -963,11 +968,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!4 &1072391766 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8173132918100808136, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
-  m_PrefabInstance: {fileID: 3210756696016196748}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1246778346
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1989,6 +1989,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _aimRig
+      value: 
+      objectReference: {fileID: 1391779471}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 865421699}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _aimTarget
+      value: 
+      objectReference: {fileID: 349532241}
     - target: {fileID: 4134683859149333105, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -2053,6 +2065,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6231483873357828333, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _adsCamera
+      value: 
+      objectReference: {fileID: 56542488}
+    - target: {fileID: 6231483873357828333, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _overShouldCamera
+      value: 
+      objectReference: {fileID: 2147254185}
     - target: {fileID: 6250804091341069654, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -2553,34 +2573,34 @@ PrefabInstance:
     - target: {fileID: 5276482630756113826, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
-      objectReference: {fileID: 1072391766}
+      objectReference: {fileID: 734082714}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.7065997
+      value: -6.230358
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.44
+      value: 3.61
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.4763002
+      value: -5.7867293
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7383908
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.009086273
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.6742608
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: -0.00829712
       objectReference: {fileID: 0}
     - target: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2610,22 +2630,22 @@ PrefabInstance:
     - target: {fileID: 3562058680416544598, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
-      objectReference: {fileID: 1072391766}
+      objectReference: {fileID: 734082714}
     - target: {fileID: 6319535876103423899, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: m_Name
       value: ADSCamera
       objectReference: {fileID: 0}
     - target: {fileID: 8074867886693674720, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.4565997
+      value: -4.7366
       objectReference: {fileID: 0}
     - target: {fileID: 8074867886693674720, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.44
+      value: 2.1499999
       objectReference: {fileID: 0}
     - target: {fileID: 8074867886693674720, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.1163
+      value: -6.7663
       objectReference: {fileID: 0}
     - target: {fileID: 8074867886693674720, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: m_LocalRotation.w

@@ -224,18 +224,6 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 2112716623}
-    - target: {fileID: 5106348030138409135, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
-      propertyPath: CameraDistance
-      value: 1.09
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106348030138409135, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
-      propertyPath: ShoulderOffset.x
-      value: 0.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106348030138409135, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
-      propertyPath: ShoulderOffset.y
-      value: -0.85
-      objectReference: {fileID: 0}
     - target: {fileID: 6319535876103423899, guid: 20545d39e168a64479ceb7b4fa860c69, type: 3}
       propertyPath: m_Name
       value: ADSCamera
@@ -1829,6 +1817,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _aimRig
+      value: 
+      objectReference: {fileID: 274901093}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 907813098}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _aimTarget
+      value: 
+      objectReference: {fileID: 1385469198}
     - target: {fileID: 4134683859149333105, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -2037,6 +2037,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6231483873357828333, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _adsCamera
+      value: 
+      objectReference: {fileID: 93078289}
+    - target: {fileID: 6231483873357828333, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _overShouldCamera
+      value: 
+      objectReference: {fileID: 1012162891}
     - target: {fileID: 6250804091341069654, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -3128,18 +3136,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: OverShoulderCam
       objectReference: {fileID: 0}
-    - target: {fileID: 4369212691976761811, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5276482630756113826, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-      propertyPath: Priority.Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5276482630756113826, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-      propertyPath: Priority.m_Value
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 5276482630756113826, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
@@ -3184,27 +3180,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 806124726856662807, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4369212691976761811, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2112716625}
-    - targetCorrespondingSourceObject: {fileID: 4369212691976761811, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2112716624}
-    - targetCorrespondingSourceObject: {fileID: 4369212691976761811, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2112716626}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
 --- !u!114 &1012162891 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5276482630756113826, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
   m_PrefabInstance: {fileID: 1012162890}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112716621}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
@@ -3277,6 +3263,10 @@ PrefabInstance:
     - target: {fileID: 6676731094513924606, guid: 6de16f7b393fa704082f0c9a1585ff82, type: 3}
       propertyPath: m_Name
       value: Angler
+      objectReference: {fileID: 0}
+    - target: {fileID: 6676731094513924606, guid: 6de16f7b393fa704082f0c9a1585ff82, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4554,144 +4544,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0fa6346ba558afe499da31804a7777a7, type: 3}
---- !u!1 &2112716621 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4369212691976761811, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
-  m_PrefabInstance: {fileID: 1012162890}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2112716623 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6444345904530834378, guid: b9853f61abf68144fa7c43f4bf466aa7, type: 3}
   m_PrefabInstance: {fileID: 1012162890}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2112716624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112716621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89875cdc57c54474a8a74efd9b2a3b5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineInputAxisController
-  ScanRecursively: 1
-  SuppressInputWhileBlending: 1
-  IgnoreTimeScale: 0
-  m_ControllerManager:
-    Controllers:
-    - Name: Look Orbit X
-      Owner: {fileID: 2112716625}
-      Enabled: 1
-      Input:
-        InputAction: {fileID: -3513069920561923645, guid: dfbdb60d5bff2044eb97534ac88455be, type: 3}
-        Gain: 4
-        CancelDeltaTime: 0
-      InputValue: 0
-      Driver:
-        AccelTime: 0
-        DecelTime: 0
-    - Name: Look Orbit Y
-      Owner: {fileID: 2112716625}
-      Enabled: 1
-      Input:
-        InputAction: {fileID: -3513069920561923645, guid: dfbdb60d5bff2044eb97534ac88455be, type: 3}
-        Gain: -3
-        CancelDeltaTime: 0
-      InputValue: 0
-      Driver:
-        AccelTime: 0
-        DecelTime: 0
-    - Name: Orbit Scale
-      Owner: {fileID: 2112716625}
-      Enabled: 1
-      Input:
-        InputAction: {fileID: 0}
-        Gain: 1
-        CancelDeltaTime: 0
-      InputValue: 0
-      Driver:
-        AccelTime: 0
-        DecelTime: 0
-  PlayerIndex: -1
-  AutoEnableInputs: 1
---- !u!114 &2112716625
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112716621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b5d7c088409d9a40b7b09aa707777f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
-  TargetOffset: {x: 0, y: 0.48, z: 0}
-  TrackerSettings:
-    BindingMode: 4
-    PositionDamping: {x: 1, y: 1, z: 1}
-    AngularDampingMode: 0
-    RotationDamping: {x: 1, y: 1, z: 1}
-    QuaternionDamping: 1
-  OrbitStyle: 1
-  Radius: 5
-  Orbits:
-    Top:
-      Radius: 0.5
-      Height: 1.05
-    Center:
-      Radius: 0.98
-      Height: 0.53
-    Bottom:
-      Radius: 0.53
-      Height: -0.34
-    SplineCurvature: 0.5
-  RecenteringTarget: 2
-  HorizontalAxis:
-    Value: 83.53
-    Center: 0
-    Range: {x: -180, y: 180}
-    Wrap: 1
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
-  VerticalAxis:
-    Value: 17.5
-    Center: 17.5
-    Range: {x: -10, y: 45}
-    Wrap: 0
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
-  RadialAxis:
-    Value: 1
-    Center: 1
-    Range: {x: 1, y: 1}
-    Wrap: 0
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
---- !u!114 &2112716626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112716621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0.24, y: 0.98, z: 0}
 --- !u!1 &2136477202
 GameObject:
   m_ObjectHideFlags: 0
