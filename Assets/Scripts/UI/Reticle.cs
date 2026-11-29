@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class Reticle : MonoBehaviour
@@ -6,6 +7,7 @@ public class Reticle : MonoBehaviour
     [SerializeField] private Vector2 _normalSize = new Vector2(200f, 200f);
     [SerializeField] private Vector2 _adsSize = new Vector2(300f, 300f);
     [SerializeField] private float _lerpTime = 0.25f;
+    [SerializeField] private TextMeshProUGUI _debugText;
 
     private RectTransform _reticleImage;
     private bool _isAds = false;
@@ -34,5 +36,10 @@ public class Reticle : MonoBehaviour
 
         float easedT = Mathf.SmoothStep(0f, 1f, _progress);
         _reticleImage.sizeDelta = Vector2.Lerp(_normalSize, _adsSize, easedT);
+    }
+
+    public void SetDebugText(string newText)
+    {
+        _debugText.text = newText;
     }
 }

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1282955230464370147}
   - component: {fileID: 361731449197934343}
   m_Layer: 5
-  m_Name: Velocity
+  m_Name: DebugText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -332,3 +332,4 @@ MonoBehaviour:
   _normalSize: {x: 45, y: 45}
   _adsSize: {x: 55, y: 55}
   _lerpTime: 0.25
+  _debugText: {fileID: 361731449197934343}

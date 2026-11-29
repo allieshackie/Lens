@@ -2001,6 +2001,10 @@ PrefabInstance:
       propertyPath: _aimTarget
       value: 
       objectReference: {fileID: 349532241}
+    - target: {fileID: 3995558633080040228, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
+      propertyPath: _reloadTime
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4134683859149333105, guid: b0c430f3ea9f1684599e3e9f0de446f2, type: 3}
       propertyPath: m_Layer
       value: 0
