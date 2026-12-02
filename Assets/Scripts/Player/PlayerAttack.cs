@@ -59,7 +59,7 @@ public class PlayerAttack : MonoBehaviour
     {
         _reticle = FindAnyObjectByType<Reticle>();
         _playerCamera = GetComponent<PlayerCamera>();
-        _currentAmmo = _startingAmmo;
+        _currentAmmo = Math.Clamp(_startingAmmo, 0, _maxAmmo);
 
         StartCoroutine(Reload(true));
     }
@@ -145,8 +145,6 @@ public class PlayerAttack : MonoBehaviour
             reloadedAmmo = _currentAmmo;
         }
         _currentAmmo -= reloadedAmmo;
-        Math.Clamp(_currentAmmo, 0, _maxAmmo);
-
         _currentClip = reloadedAmmo;
 
         if (!firstReload)
@@ -162,9 +160,15 @@ public class PlayerAttack : MonoBehaviour
         _reloading = false;
     }
     
-    public void AddAmmo(int amount)
+    public bool AddAmmo(int amount)
     {
-        _currentAmmo += amount;
-        Math.Clamp(_currentAmmo, 0, _maxAmmo);
+        if (_currentAmmo >= _maxAmmo)
+        {
+            return false;
+        }
+
+        // if the pickup will give you too much ammo, only pickup the amount until you hit max
+        _currentAmmo += Mathf.Min(amount, _maxAmmo - _currentAmmo);
+        return true;
     }
 }
