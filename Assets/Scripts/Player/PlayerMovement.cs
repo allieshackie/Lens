@@ -1,5 +1,6 @@
 using System.Collections;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _sprintSpeed = 5.0f;
     [SerializeField] private float _adsSpeed = 3.0f;
     [SerializeField] private float _gravity = -9.81f;
+    [SerializeField] private Transform _cameraTransform;
 
     // Visuals
     [SerializeField] private Animator _animator;
@@ -18,6 +20,10 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _playerVelocity;
     private Player_Controls _playerControls;
     private PlayerAttack _playerAttack;
+
+
+    // Testing, do not touch.
+    private Coroutine _RotatePlayer_coroutine = null;
 
     private bool _isSprinting = false;
 
@@ -76,11 +82,12 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         MovePlayer();
+        RotatePlayer();
     }
 
     private void MovePlayer()
     {
-        Vector3 move = transform.right * _moveVector.x + transform.forward * _moveVector.y;
+        Vector3 move = _cameraTransform.right.normalized * _moveVector.x + _cameraTransform.forward.normalized * _moveVector.y;
         _playerVelocity.y += _gravity * Time.deltaTime;
         if (_controller.isGrounded)
         {
@@ -91,13 +98,44 @@ public class PlayerMovement : MonoBehaviour
         float speed = _playerAttack.IsADSActive() ? _adsSpeed : _isSprinting ? _sprintSpeed : _moveSpeed ;
         _controller.Move((move * speed + _playerVelocity) * Time.deltaTime);
 
-        if (!_playerAttack.IsADSActive())
-        {
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(move), Time.deltaTime * 2f);
-        }
-
         Vector3 velocity = _controller.velocity;
         float animVelocity = Mathf.Clamp(new Vector2(velocity.x, velocity.z).magnitude, 0f, speed);
         _animator.SetFloat("Velocity", animVelocity);
+    }
+
+    private void RotatePlayer()
+    {
+        if (!_playerAttack.IsADSActive())
+        {
+            Vector3 moveDir = _cameraTransform.right.normalized * _moveVector.x + _cameraTransform.forward.normalized * _moveVector.y;
+            moveDir.y = 0;
+            if (moveDir != Vector3.zero) 
+            {
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(moveDir), Time.deltaTime * 6.5f);
+            }
+           /* if (_RotatePlayer_coroutine == null)
+            {
+                _RotatePlayer_coroutine = StartCoroutine(SlerpRotation(move));
+            }
+            else
+            {
+                StopCoroutine(_RotatePlayer_coroutine);
+                _RotatePlayer_coroutine = StartCoroutine(SlerpRotation(move));
+            }
+           */
+        }
+    }
+
+    private IEnumerator SlerpRotation(Vector2 moveDir)
+    {
+        float time = 0;
+
+        while (time < 0.15f)
+        {
+            //move
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(moveDir), time * 5f);
+            time += Time.deltaTime;
+            yield return null;
+        }
     }
 }
