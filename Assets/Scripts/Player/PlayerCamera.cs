@@ -13,9 +13,7 @@ public class PlayerCamera : MonoBehaviour
     private Player_Controls _playerControls;
     private bool _mouseCaptured = true;
 
-    private float _currentPitch;
     private float _yawVelocity;
-    private float _pitchVelocity;
 
     private PlayerAttack _playerAttack;
 
@@ -41,7 +39,6 @@ public class PlayerCamera : MonoBehaviour
 
     void Start()
     {
-        _currentPitch = Mathf.DeltaAngle(0f, _overShouldCamera.transform.eulerAngles.x);
         _playerAttack = GetComponent<PlayerAttack>();
         _adsCamera.Target.TrackingTarget = _cameraTarget;
 
@@ -57,9 +54,8 @@ public class PlayerCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Rotate the camera target so that the ads cam transition doesn't jitter when we rotate the player to 
-        // face the look direction
-        _cameraTarget.rotation = Quaternion.Euler(_currentPitch, _overShouldCamera.transform.eulerAngles.y, 0f);
+        // Keep the ADS rig aligned with the shoulder view before Cinemachine evaluates the blend.
+        _cameraTarget.rotation = _overShouldCamera.transform.rotation;
     }
 
     private void RotatePlayer()
@@ -68,9 +64,6 @@ public class PlayerCamera : MonoBehaviour
         {
             return;
         }
-
-        float targetPitch = _overShouldCamera.transform.eulerAngles.x;
-        _currentPitch = Mathf.SmoothDampAngle(_currentPitch, targetPitch, ref _pitchVelocity, _lookDampening);
 
         if (_playerAttack.IsADSActive())
         {
