@@ -3062,8 +3062,8 @@ MonoBehaviour:
     Enabled: 0
     DefaultMode: 2
   DefaultBlend:
-    Style: 2
-    Time: 0.2
+    Style: 1
+    Time: 0.35
     CustomCurve:
       serializedVersion: 2
       m_Curve: []

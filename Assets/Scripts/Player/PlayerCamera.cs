@@ -41,8 +41,9 @@ public class PlayerCamera : MonoBehaviour
 
     void Start()
     {
-        _currentPitch = Mathf.DeltaAngle(0f, _cameraTarget.localEulerAngles.x);
+        _currentPitch = Mathf.DeltaAngle(0f, _overShouldCamera.transform.eulerAngles.x);
         _playerAttack = GetComponent<PlayerAttack>();
+        _adsCamera.Target.TrackingTarget = _cameraTarget;
 
         // Hack for now to hide cursor
         Cursor.lockState = CursorLockMode.Locked;
@@ -54,6 +55,13 @@ public class PlayerCamera : MonoBehaviour
         RotatePlayer();
     }
 
+    private void LateUpdate()
+    {
+        // Rotate the camera target so that the ads cam transition doesn't jitter when we rotate the player to 
+        // face the look direction
+        _cameraTarget.rotation = Quaternion.Euler(_currentPitch, _overShouldCamera.transform.eulerAngles.y, 0f);
+    }
+
     private void RotatePlayer()
     {
         if (!_mouseCaptured)
@@ -61,16 +69,14 @@ public class PlayerCamera : MonoBehaviour
             return;
         }
 
+        float targetPitch = _overShouldCamera.transform.eulerAngles.x;
+        _currentPitch = Mathf.SmoothDampAngle(_currentPitch, targetPitch, ref _pitchVelocity, _lookDampening);
+
         if (_playerAttack.IsADSActive())
         {
             float yaw = Mathf.SmoothDampAngle(transform.eulerAngles.y, _overShouldCamera.transform.eulerAngles.y, ref _yawVelocity, _lookDampening);
-            float targetPitch = _overShouldCamera.transform.eulerAngles.x;
-            _currentPitch = Mathf.SmoothDampAngle(_currentPitch, targetPitch, ref _pitchVelocity, _lookDampening);
-
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         }
-
-        _cameraTarget.localRotation = Quaternion.Euler(_currentPitch, 0f, 0f);
     }
 
     private void OnToggleMouse(InputAction.CallbackContext context)
@@ -91,13 +97,11 @@ public class PlayerCamera : MonoBehaviour
     public void OnCameraADSEnter()
     {
         _adsCamera.Priority = 20;
-        _adsCamera.Target.TrackingTarget = _cameraTarget;
     }
 
     public void OnCameraADSExit()
     {
         _adsCamera.Priority = 5;
-        _adsCamera.Target.TrackingTarget = _overShouldCamera.transform;
     }
 
 }
