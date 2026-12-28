@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Splines;
@@ -23,7 +22,8 @@ public class Wrymm : Enemy
     [Header("Pounce")]
     [SerializeField] private float _pounceDistance = 5f;
     [SerializeField] private float _pounceDuration = 0.5f;
-    
+    [SerializeField] private float _pounceHeight = 4f;
+
     private WrymmState _state = WrymmState.Idle;
 
     // Treespline could have a parent class like "EnemySpawn" that, if it exists,
@@ -31,6 +31,10 @@ public class Wrymm : Enemy
     private TreeSpline _treeSplineSpawn;
     private float _jumpDecisionCooldown = 0f;
     private float _attackEndTime;
+
+    private Vector3 _pounceStart;
+    private Vector3 _pounceEnd;
+    private float _pounceTiming;
 
     protected override void Start()
     {
@@ -57,7 +61,7 @@ public class Wrymm : Enemy
     {
         _state = state;
 
-        if (state == WrymmState.AttackingPlayer)
+        if (state == WrymmState.AttackingPlayer || state == WrymmState.PounceAttack)
         {
             _animator.SetTrigger("IsAttacking");
         }
@@ -82,16 +86,16 @@ public class Wrymm : Enemy
 
         if (distanceToPlayer <= _attackDistance)
         {
-            BeginAttack(WrymmState.AttackingPlayer, _attackDuration);
+            _attackEndTime = Time.time + _attackDuration;
+            BeginAttack(WrymmState.AttackingPlayer);
             return;
         }
 
         if (distanceToPlayer <= _pounceDistance && _jumpDecisionCooldown <= 0f)
         {
             _jumpDecisionCooldown = Random.Range(0.4f, 3f);
-            if (Random.value < 0.5f)
+            if (Random.value < 0.5f && TryBeginPounce(playerPosition))
             {
-                BeginAttack(WrymmState.PounceAttack, _pounceDuration);
                 return;
             }
         }
@@ -99,22 +103,87 @@ public class Wrymm : Enemy
         _agent.SetDestination(playerPosition);
     }
 
-    private void BeginAttack(WrymmState state, float duration)
+    private void BeginAttack(WrymmState state)
     {
         _agent.ResetPath();
-        _attackEndTime = Time.time + duration;
         SetState(state);
+    }
 
-        if (_player.TryGetComponent(out Health health))
+    private bool TryBeginPounce(Vector3 playerPosition)
+    {
+        // Check if on navmesh link, if pounce pos can be calc, if within pouncing distance, and if pounce pos is still on navmesh
+        if (_agent.isOnOffMeshLink ||
+            !NavMesh.SamplePosition(playerPosition, out NavMeshHit landing, _agent.height, _agent.areaMask) ||
+            Vector3.Distance(transform.position, landing.position) > _pounceDistance ||
+            NavMesh.Raycast(_agent.nextPosition, landing.position, out _, _agent.areaMask))
         {
-            health.TakeHit();
+            return false;
         }
+
+        _pounceStart = transform.position;
+        _pounceEnd = landing.position;
+        _pounceTiming = 0f;
+
+        Vector3 direction = _pounceEnd - _pounceStart;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        BeginAttack(WrymmState.PounceAttack);
+        _agent.updatePosition = false;
+        return true;
+    }
+
+    private void UpdatePounce()
+    {
+        _pounceTiming += Time.deltaTime;
+        float progress = Mathf.Clamp01(_pounceTiming / Mathf.Max(0.01f, _pounceDuration));
+        // Mult by 4, make sure pounce is at max height half way through the pounce timing
+        float height = 4f * _pounceHeight * progress * (1f - progress);
+        transform.position = Vector3.Lerp(_pounceStart, _pounceEnd, progress) + Vector3.up * height;
+
+        if (progress < 1f)
+        {
+            return;
+        }
+
+        bool landed = _agent.isOnNavMesh && _agent.Warp(_pounceEnd);
+        if (!landed)
+        {
+            transform.position = _pounceStart;
+        }
+
+        _agent.updatePosition = true;
+        FinishAttack(landed);
     }
 
     private void UpdateAttack()
     {
         if (Time.time >= _attackEndTime)
         {
+            FinishAttack();
+        }
+    }
+
+    private void FinishAttack(bool checkHit = true)
+    {
+        SetState(WrymmState.Chasing);
+        if (checkHit && _player != null &&
+            Vector3.Distance(transform.position, _player.transform.position) <= _attackDistance &&
+            _player.TryGetComponent(out Health health))
+        {
+            health.TakeHit();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (_state == WrymmState.PounceAttack)
+        {
+            transform.position = _pounceStart;
+            _agent.updatePosition = true;
             SetState(WrymmState.Chasing);
         }
     }
@@ -133,8 +202,10 @@ public class Wrymm : Enemy
             case WrymmState.Dodging:
                 break;
             case WrymmState.AttackingPlayer:
-            case WrymmState.PounceAttack:
                 UpdateAttack();
+                break;
+            case WrymmState.PounceAttack:
+                UpdatePounce();
                 break;
             default:
                 break;

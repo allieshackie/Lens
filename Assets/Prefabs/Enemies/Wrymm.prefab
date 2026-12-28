@@ -134,6 +134,7 @@ MonoBehaviour:
   _playerTargetCooldown: 2
   _pounceDistance: 5
   _pounceDuration: 0.5
+  _pounceHeight: 2
 --- !u!114 &-6569030833998971748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,6 +245,7 @@ MonoBehaviour:
   _health: 3
   _immortal: 0
   _animator: {fileID: 5255730784058056345}
+  _showHealth: 0
 --- !u!1 &1373687058143524662
 GameObject:
   m_ObjectHideFlags: 0
