@@ -78,8 +78,8 @@ public class PlayerAttack : MonoBehaviour
             Enemy enemy = cameraHit.collider.GetComponent<Enemy>();
             if (enemy)
             {
-                Debug.Log("Enemy hit");
-                enemy.TakeHit(); // TODO: Should change on hit to take in gun dmg
+                Health health = cameraHit.collider.GetComponent<Health>();
+                health.TakeHit();
             }
 
             Debug.DrawLine(_gunTransform.position, cameraHit.point, Color.red, 1.5f);

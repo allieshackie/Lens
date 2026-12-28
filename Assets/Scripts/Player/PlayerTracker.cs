@@ -6,6 +6,6 @@ public class PlayerTracker : MonoBehaviour
 
     private void Update()
     {
-        this.transform.position = playerTransform.position;
+        transform.position = playerTransform.position;
     }
 }

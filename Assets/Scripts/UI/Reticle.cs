@@ -8,6 +8,7 @@ public class Reticle : MonoBehaviour
     [SerializeField] private Vector2 _adsSize = new Vector2(300f, 300f);
     [SerializeField] private float _lerpTime = 0.25f;
     [SerializeField] private TextMeshProUGUI _debugText;
+    [SerializeField] private TextMeshProUGUI _healthText;
 
     private RectTransform _reticleImage;
     private bool _isAds = false;
@@ -41,5 +42,10 @@ public class Reticle : MonoBehaviour
     public void SetDebugText(string newText)
     {
         _debugText.text = newText;
+    }
+
+    public void SetHealthText(string newText)
+    {
+        _healthText.text = newText;
     }
 }

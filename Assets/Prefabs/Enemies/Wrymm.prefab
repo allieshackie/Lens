@@ -70,6 +70,7 @@ GameObject:
   - component: {fileID: 6963104201292237234}
   - component: {fileID: 6570738480504759445}
   - component: {fileID: 6765781415181082638}
+  - component: {fileID: -1470525192018835711}
   m_Layer: 0
   m_Name: Wrymm
   m_TagString: Untagged
@@ -127,10 +128,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0deb2ad44c09794ebe0e23606f829a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wrymm
-  _health: 2
-  _immortal: 0
   _attackDistance: 2
   _animator: {fileID: 5255730784058056345}
+  _attackDuration: 2
+  _playerTargetCooldown: 2
+  _pounceDistance: 5
+  _pounceDuration: 0.5
 --- !u!114 &-6569030833998971748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,6 +229,21 @@ MonoBehaviour:
   _rig: {fileID: 8419858817838111446}
   _waitAtBottom: 0.1
   _removeConstraintDuration: 0.15
+--- !u!114 &-1470525192018835711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1269428320665511020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5df6258dca8e88341a0cb700549f7731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _health: 3
+  _immortal: 0
+  _animator: {fileID: 5255730784058056345}
 --- !u!1 &1373687058143524662
 GameObject:
   m_ObjectHideFlags: 0
