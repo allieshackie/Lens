@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6444345904530834378}
   - component: {fileID: 5276482630756113826}
   - component: {fileID: 8864685293481956706}
-  - component: {fileID: 6843700030993681105}
   - component: {fileID: 7378034498589636322}
+  - component: {fileID: 6843700030993681105}
   m_Layer: 0
   m_Name: OverShoulderCam
   m_TagString: Untagged
@@ -90,10 +90,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5d7c088409d9a40b7b09aa707777f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
-  TargetOffset: {x: 0, y: 0.48, z: 0}
+  TargetOffset: {x: 1, y: 0, z: 0}
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 1, y: 1, z: 1}
+    PositionDamping: {x: 3, y: 3, z: 3}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -101,18 +101,18 @@ MonoBehaviour:
   Radius: 5
   Orbits:
     Top:
-      Radius: 0.5
-      Height: 1.05
+      Radius: 2.5
+      Height: 1.56
     Center:
-      Radius: 0.98
+      Radius: 3
       Height: 0.53
     Bottom:
-      Radius: 0.53
-      Height: -0.34
+      Radius: 1.8
+      Height: -0.65
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 83.53
+    Value: 85.92999
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -122,7 +122,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 17.5
+    Value: 23.3
     Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
@@ -141,6 +141,19 @@ MonoBehaviour:
       Wait: 1
       Time: 2
     Restrictions: 0
+--- !u!114 &7378034498589636322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4369212691976761811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
+  LookAtOffset: {x: 0.8, y: 0.5, z: 0}
 --- !u!114 &6843700030993681105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,16 +206,3 @@ MonoBehaviour:
         DecelTime: 0
   PlayerIndex: -1
   AutoEnableInputs: 1
---- !u!114 &7378034498589636322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4369212691976761811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0.24, y: 0.98, z: 0}

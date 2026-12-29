@@ -2,6 +2,10 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Splines;
 
+// TODO:  Weakpoint and Stagger, 1 bullet in weakpoint to die
+// Speed adjustment if crippled
+// Shooting legs/body should be easier
+// Should crit spot should be harder
 public class Wrymm : Enemy
 {
     public enum WrymmState
@@ -23,6 +27,9 @@ public class Wrymm : Enemy
     [SerializeField] private float _pounceDistance = 5f;
     [SerializeField] private float _pounceDuration = 0.5f;
     [SerializeField] private float _pounceHeight = 4f;
+
+    [Header("Weakpoint")]
+    [SerializeField] private Transform _weakpointTransform;
 
     private WrymmState _state = WrymmState.Idle;
 
@@ -174,7 +181,7 @@ public class Wrymm : Enemy
             Vector3.Distance(transform.position, _player.transform.position) <= _attackDistance &&
             _player.TryGetComponent(out Health health))
         {
-            health.TakeHit();
+            health.TakeHit(false);
         }
     }
 

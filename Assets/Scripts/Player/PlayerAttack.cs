@@ -75,11 +75,10 @@ public class PlayerAttack : MonoBehaviour
 
         if (Physics.Raycast(cameraRay, out RaycastHit cameraHit, _maxShootRange))
         {
-            Enemy enemy = cameraHit.collider.GetComponent<Enemy>();
+            Enemy enemy = cameraHit.collider.GetComponentInParent<Enemy>();
             if (enemy)
             {
-                Health health = cameraHit.collider.GetComponent<Health>();
-                health.TakeHit();
+                enemy.TakeHit(cameraHit.collider);
             }
 
             Debug.DrawLine(_gunTransform.position, cameraHit.point, Color.red, 1.5f);

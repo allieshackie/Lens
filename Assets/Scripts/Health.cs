@@ -24,18 +24,27 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void TakeHit()
+    public void TakeHit(bool instantKill)
     {
         if (_dying || _immortal)
         {
             return; 
         }
 
-        _health--;
+        if (instantKill)
+        {
+            _health = 0;
+        }
+        else
+        {
+            _health--;
+        }
+
         if (_showHealth)
         {
             _reticle.SetHealthText($"{_health}");
         }
+        
         _animator.SetTrigger("IsAttacked");
 
         OnHit?.Invoke();
