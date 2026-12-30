@@ -1,11 +1,13 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-10)]
 public class PlayerTracker : MonoBehaviour
 {
     [SerializeField] private Transform playerTransform;
 
-    private void Update()
+    private void LateUpdate()
     {
-        transform.position = playerTransform.position;
+        Quaternion yaw = Quaternion.Euler(0f, playerTransform.eulerAngles.y, 0f);
+        transform.SetPositionAndRotation(playerTransform.position, yaw);
     }
 }

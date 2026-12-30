@@ -16,6 +16,7 @@ public class PlayerCamera : MonoBehaviour
     private float _yawVelocity;
 
     private PlayerAttack _playerAttack;
+    private CinemachineOrbitalFollow _shoulderOrbit;
 
     void Awake()
     {
@@ -40,6 +41,7 @@ public class PlayerCamera : MonoBehaviour
     void Start()
     {
         _playerAttack = GetComponent<PlayerAttack>();
+        _shoulderOrbit = _overShouldCamera.GetCinemachineComponent(CinemachineCore.Stage.Body) as CinemachineOrbitalFollow;
         _adsCamera.Target.TrackingTarget = _cameraTarget;
 
         // Hack for now to hide cursor
@@ -50,6 +52,14 @@ public class PlayerCamera : MonoBehaviour
     private void Update()
     {
         RotatePlayer();
+
+        // Cinemachine has the "Recenter" checkbox ticked now, which auto recenters the camera
+        // but we want to cancel that while we're actively rotating so we're not fighting it
+        if (_shoulderOrbit != null && _shoulderOrbit.HorizontalAxis.Recentering.Enabled
+            && (_playerAttack.IsADSActive() || _playerControls.Player.Movement.IsPressed()))
+        {
+            _shoulderOrbit.HorizontalAxis.CancelRecentering();
+        }
     }
 
     private void LateUpdate()
