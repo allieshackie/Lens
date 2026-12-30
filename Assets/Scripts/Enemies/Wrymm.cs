@@ -29,7 +29,8 @@ public class Wrymm : Enemy
     [SerializeField] private float _pounceHeight = 4f;
 
     [Header("Weakpoint")]
-    [SerializeField] private Transform _weakpointTransform;
+    [SerializeField] protected Collider _weakpointCollider;
+    [SerializeField] protected Collider[] _bodyColliders; // colliders on body areas that will cripple enemy if shot
 
     private WrymmState _state = WrymmState.Idle;
 
@@ -43,9 +44,13 @@ public class Wrymm : Enemy
     private Vector3 _pounceEnd;
     private float _pounceTiming;
 
+    private float _moveSpeed;
+    private bool _crippled = false;
+
     protected override void Start()
     {
         base.Start();
+        _moveSpeed = _agent.speed;
     }
 
     public override void SpawnInit()
@@ -192,6 +197,32 @@ public class Wrymm : Enemy
             transform.position = _pounceStart;
             _agent.updatePosition = true;
             SetState(WrymmState.Chasing);
+        }
+    }
+
+    public override void TakeHit(Collider hitCollider)
+    {
+        // Don't call base.TakeHit(), we want this logic to completely override
+        Health health = GetComponent<Health>();
+        if(health)
+        {
+            health.TakeHit(hitCollider == _weakpointCollider);
+            if (!_crippled)
+            {   
+                foreach(Collider collider in _bodyColliders)
+                {
+                    if (hitCollider == collider)
+                    {
+                        _crippled = true;
+                        _agent.speed = _moveSpeed / 4;
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                _agent.speed = _moveSpeed / 2;
+            }
         }
     }
 

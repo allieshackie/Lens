@@ -130,6 +130,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wrymm
   _attackDistance: 2
   _animator: {fileID: 5255730784058056345}
+  _attackDuration: 2
+  _playerTargetCooldown: 2
+  _pounceDistance: 5
+  _pounceDuration: 0.5
+  _pounceHeight: 2
   _weakpointCollider: {fileID: 5981487468723209299}
   _bodyColliders:
   - {fileID: 9176830665520189990}
@@ -137,12 +142,6 @@ MonoBehaviour:
   - {fileID: 1079485855712739488}
   - {fileID: 1826022709102280905}
   - {fileID: 2756643721973830949}
-  _attackDuration: 2
-  _playerTargetCooldown: 2
-  _pounceDistance: 5
-  _pounceDuration: 0.5
-  _pounceHeight: 2
-  _weakpointTransform: {fileID: 0}
 --- !u!114 &-6569030833998971748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -804,7 +803,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: -0.01, y: 0.015, z: 0.01}
+  m_Size: {x: 0.01, y: 0.015, z: 0.01}
   m_Center: {x: 0, y: 0.005, z: 0}
 --- !u!1 &7392739603896956975
 GameObject:

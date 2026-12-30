@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,13 +10,19 @@ public class Angler : Enemy
         Approach,
         Summoning,
         Idle,
+        Attack,
     };
 
     [SerializeField] private float _summoningTime;
     [SerializeField] private float _summonRange;
 
+    [SerializeField] private Collider _lightCollider;
+    [SerializeField] private Light _light;
+
     private AnglerState _state;
     private float _timer;
+
+    private bool _canSummon = true;
 
     private Transform _targetDestination;
 
@@ -73,6 +78,12 @@ public class Angler : Enemy
 
     void Summoning()
     {
+        if (!_canSummon)
+        {
+            SetState(AnglerState.Attack);
+            _animator.SetBool("IsLuring", false);
+            return;
+        }
         _timer -= Time.deltaTime;
         if (_timer <= 0.0f)
         {
@@ -86,6 +97,21 @@ public class Angler : Enemy
                 }
             }
             SetState(AnglerState.Idle);
+        }
+    }
+
+    public override void TakeHit(Collider hitCollider)
+    {
+        Health health = GetComponent<Health>();
+        if(health)
+        {
+            health.TakeHit(false);
+            
+            if (hitCollider == _lightCollider)
+            {
+                _light.enabled = false;
+                _canSummon = false;
+            }
         }
     }
 
