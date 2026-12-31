@@ -1,6 +1,6 @@
-using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Reticle : MonoBehaviour
 {
@@ -9,15 +9,14 @@ public class Reticle : MonoBehaviour
     [SerializeField] private float _lerpTime = 0.25f;
     [SerializeField] private TextMeshProUGUI _debugText;
     [SerializeField] private TextMeshProUGUI _healthText;
+    [SerializeField] private Image _reticleImage;
 
-    private RectTransform _reticleImage;
     private bool _isAds = false;
     private float _progress;
 
     private void Awake()
     {
-        _reticleImage = GetComponent<RectTransform>();
-        _reticleImage.sizeDelta = _normalSize;
+        _reticleImage.rectTransform.sizeDelta = _normalSize;
     }
 
     public void SetADS(bool isAds)
@@ -27,7 +26,7 @@ public class Reticle : MonoBehaviour
 
     private void Update()
     {
-        if ((_isAds && _reticleImage.sizeDelta == _adsSize) || (!_isAds && _reticleImage.sizeDelta == _normalSize))
+        if ((_isAds && _reticleImage.rectTransform.sizeDelta == _adsSize) || (!_isAds && _reticleImage.rectTransform.sizeDelta == _normalSize))
         {
             return;
         }
@@ -36,7 +35,7 @@ public class Reticle : MonoBehaviour
         _progress = Mathf.MoveTowards(_progress, targetProgress, step);
 
         float easedT = Mathf.SmoothStep(0f, 1f, _progress);
-        _reticleImage.sizeDelta = Vector2.Lerp(_normalSize, _adsSize, easedT);
+        _reticleImage.rectTransform.sizeDelta = Vector2.Lerp(_normalSize, _adsSize, easedT);
     }
 
     public void SetDebugText(string newText)
