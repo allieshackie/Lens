@@ -87,7 +87,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void MovePlayer()
     {
-        Vector3 move = _cameraTransform.right.normalized * _moveVector.x + _cameraTransform.forward.normalized * _moveVector.y;
+        Quaternion cameraYaw = Quaternion.Euler(0f, _cameraTransform.eulerAngles.y, 0f);
+        Vector3 move = cameraYaw * new Vector3(_moveVector.x, 0f, _moveVector.y);
         _playerVelocity.y += _gravity * Time.deltaTime;
         if (_controller.isGrounded)
         {
@@ -107,7 +108,8 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!_playerAttack.IsADSActive())
         {
-            Vector3 moveDir = _cameraTransform.right.normalized * _moveVector.x + _cameraTransform.forward.normalized * _moveVector.y;
+            Quaternion cameraYaw = Quaternion.Euler(0f, _cameraTransform.eulerAngles.y, 0f);
+            Vector3 moveDir = cameraYaw * new Vector3(_moveVector.x, 0f, _moveVector.y);
             moveDir.y = 0;
             if (moveDir != Vector3.zero) 
             {
