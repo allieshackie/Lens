@@ -10,11 +10,6 @@ public class Enemy : MonoBehaviour
     protected NavMeshAgent _agent;
     protected GameObject _player;
 
-    virtual public void SpawnInit()
-    {
-        
-    }
-
     virtual protected void Start()
     {
         _agent = GetComponent<NavMeshAgent>();

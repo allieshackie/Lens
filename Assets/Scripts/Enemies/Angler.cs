@@ -26,11 +26,11 @@ public class Angler : Enemy
 
     private Transform _targetDestination;
 
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, _summonRange);
-    }
+    // private void OnDrawGizmosSelected()
+    // {
+    //     Gizmos.color = Color.yellow;
+    //     Gizmos.DrawWireSphere(transform.position, _summonRange);
+    // }
 
     override protected void Start()
     {
@@ -51,6 +51,7 @@ public class Angler : Enemy
     {
         TreeSpawner[] items = FindObjectsByType<TreeSpawner>();
         float distance = float.MaxValue;
+        bool findTrees = false;
         foreach(TreeSpawner item in items)
         {
             float newDistance = Vector3.Distance(transform.position, item.transform.position);
@@ -58,11 +59,19 @@ public class Angler : Enemy
             {
                 distance = newDistance;
                 _targetDestination = item.transform;
+                findTrees = true;
             }
         }
 
-        _agent.SetDestination(_targetDestination.position);
-        SetState(AnglerState.Approach);
+        if (findTrees)
+        {
+            _agent.SetDestination(_targetDestination.position);
+            SetState(AnglerState.Approach);
+        }
+        else
+        {
+            SetState(AnglerState.Attack);
+        }
     }
 
     void GoToTree()

@@ -44,12 +44,7 @@ public class Spawner : MonoBehaviour
     {
         while (true)
         {
-            GameObject obj = Instantiate(_enemyToSpawnPrefab, transform.position, transform.rotation);
-            Enemy enemy = obj.GetComponent<Enemy>();
-            if (enemy)
-            {
-                enemy.SpawnInit();
-            }
+            Instantiate(_enemyToSpawnPrefab, transform.position, transform.rotation);
             yield return new WaitForSeconds(_spawnInterval);
         }
     }
