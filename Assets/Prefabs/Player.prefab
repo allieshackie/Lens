@@ -113,7 +113,6 @@ MonoBehaviour:
   _camera: {fileID: 0}
   _gunTransform: {fileID: 6604030290450767138}
   _maxShootRange: 100
-  _gunDamage: 1
   _aimTarget: {fileID: 0}
   _bulletCasing: {fileID: 1583276045395786397}
   _muzzleFlash: {fileID: 698623109425735341}
@@ -5539,6 +5538,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1292928988663946080, guid: 6753dc277337f2f4cb625857bba244cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9203803090920286816}
+    - targetCorrespondingSourceObject: {fileID: 1292928988663946080, guid: 6753dc277337f2f4cb625857bba244cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9100503686034340923}
   m_SourcePrefab: {fileID: 100100000, guid: 6753dc277337f2f4cb625857bba244cc, type: 3}
 --- !u!4 &221437722113893947 stripped
 Transform:
@@ -5701,6 +5703,19 @@ MonoBehaviour:
   - {fileID: 3755891729546010965}
   - {fileID: 8218100083029417562}
   - {fileID: 6357588391604087989}
+--- !u!114 &9100503686034340923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3563210127376537193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76e8691c33c6024199458940de23fa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationEventController
+  _playerAttack: {fileID: 3995558633080040228}
 --- !u!4 &3588952576398519187 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1246650411233846938, guid: 6753dc277337f2f4cb625857bba244cc, type: 3}

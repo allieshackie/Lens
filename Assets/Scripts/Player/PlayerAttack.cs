@@ -70,6 +70,17 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
+        _animator.SetTrigger("Shoot"); // triggers shoot animation
+    }
+
+    // callback triggered from the animation event
+    public void OnPlayerShoot()
+    {
+        OnShoot();
+    }
+
+    // shooting logic
+    private void OnShoot() {
         Ray cameraRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
         if (Physics.Raycast(cameraRay, out RaycastHit cameraHit, _maxShootRange))
@@ -87,7 +98,6 @@ public class PlayerAttack : MonoBehaviour
             Debug.DrawLine(_gunTransform.position, cameraRay.GetPoint(_maxShootRange), Color.yellow, 1.5f);
         }
 
-        _animator.SetTrigger("Shoot");
         _bulletCasing.Emit(1);
         StartCoroutine(FlashSequence());
 
