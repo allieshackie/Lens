@@ -9,7 +9,6 @@ public class PlayerAttack : MonoBehaviour
      [SerializeField] private Camera _camera;
     [SerializeField] private Transform _gunTransform;
     [SerializeField] private float _maxShootRange = 100f;
-    [SerializeField] private float _gunDamage = 1f;
     [SerializeField] private Transform _aimTarget;
 
     [SerializeField] private ParticleSystem _bulletCasing;

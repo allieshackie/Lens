@@ -113,8 +113,8 @@ public class Wrymm : Enemy
             distanceToPlayer <= _pounceDistance && 
             _jumpDecisionCooldown <= 0f)
         {
-            _jumpDecisionCooldown = Random.Range(0.4f, 3f);
-            if (TryBeginPounce(playerPosition))
+            _jumpDecisionCooldown = Random.Range(1f, 3f);
+            if (Random.value < 0.5f && TryBeginPounce(playerPosition))
             {
                 return;
             }
@@ -143,7 +143,13 @@ public class Wrymm : Enemy
 
     private bool TryBeginPounce(Vector3 targetPosition)
     {
-        // Check if on navmesh link, if pounce pos can be calc, if within pouncing distance, and if pounce pos is still on navmesh
+        CharacterController controller = _player.GetComponent<CharacterController>();
+        if (controller)
+        {
+            // Set the position at the player's feet or else the navmesh sample position will be floating
+            // and won't reigster as available
+            targetPosition.y = controller.bounds.min.y;
+        }
         if (_agent.isOnOffMeshLink ||
             !NavMesh.SamplePosition(targetPosition, out NavMeshHit landing, _agent.height, _agent.areaMask) ||
             Vector3.Distance(transform.position, landing.position) > _pounceDistance ||
@@ -163,7 +169,6 @@ public class Wrymm : Enemy
             transform.rotation = Quaternion.LookRotation(direction);
         }
 
-        Debug.Log("Pouncing");
         BeginAttack(WrymmState.PounceAttack);
         _agent.updatePosition = false;
         return true;
